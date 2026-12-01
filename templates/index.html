@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Password Strength Analyzer</title>
+    <style>
+        body { font-family: Arial; text-align: center; background: #f0f2f5; padding: 40px; }
+        .box { background: white; max-width: 450px; margin: auto; padding: 30px; border-radius: 15px; box-shadow: 0 0 15px #ccc; }
+        input { padding: 12px; width: 90%; border-radius: 8px; border: 1px solid #ccc; }
+        button { padding: 12px 20px; background: #007bff; color: white; border: none; border-radius: 8px; margin-top: 15px; cursor: pointer; }
+        .bar { height: 12px; background: #eee; border-radius: 10px; margin: 15px 0; overflow: hidden; }
+        .fill { height: 100%; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2>🔐 Password Strength Analyzer</h2>
+        <form method="POST">
+            <input type="text" name="password" placeholder="Password type pannu..." required>
+            <br><button type="submit">Check Strength</button>
+        </form>
+
+        {% if result %}
+        <h3 style="color: {{ result.color }}">{{ result.strength }} ({{ result.score }}/5)</h3>
+        <div class="bar"><div class="fill" style="width: {{ result.score * 20 }}%; background: {{ result.color }}"></div></div>
+        <ul style="text-align:left;">
+            {% for f in result.feedback %}
+            <li>{{ f }}</li>
+            {% endfor %}
+        </ul>
+        {% if result.suggestion %}
+        <p>💡 <b>Try this Strong Password:</b><br><code>{{ result.suggestion }}</code></p>
+        {% endif %}
+        {% endif %}
+    </div>
+</body>
+</html>
